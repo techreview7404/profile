@@ -1,0 +1,56 @@
+/* src/app/globals.css */
+
+:root {
+  --bg-base: #08090C;
+  --bg-surface: #0D1117;
+  --bg-card: rgba(255,255,255,0.035);
+  --bg-card-hover: rgba(255,255,255,0.06);
+  --accent: #00D2FF;
+  --accent-alt: #7B61FF;
+  --accent-warm: #FF6B6B;
+  --text-1: #F0F6FC;
+  --text-2: #8B949E;
+  --text-3: #484F58;
+  --border: rgba(255,255,255,0.08);
+  --border-hover: rgba(0,210,255,0.25);
+  --grad-text: linear-gradient(135deg, #00D2FF 0%, #7B61FF 100%);
+  --grad-bg: radial-gradient(circle at 50% 50%, #00D2FF 0%, #7B61FF 100%);
+  font-family: 'Geist', 'Geist Mono', system-ui, sans-serif;
+}
+
+body {
+  background: var(--bg-base);
+  color: var(--text-1);
+  font-family: 'Geist', 'Geist Mono', system-ui, sans-serif;
+}
+
+/* Glassmorphism */
+.glass {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: 0 4px 32px 0 rgba(0,0,0,0.12);
+}
+
+/* Noise overlay */
+.noise {
+  pointer-events: none;
+  opacity: 0.03;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-image: url('/noise.png');
+}
+
+/* Utility classes */
+@media (max-width: 768px) {
+  .desktop-only { display: none !important; }
+}
+@media (min-width: 769px) {
+  .mobile-only { display: none !important; }
+}
+
+/* Animations, focus, etc. can be added as needed */
+
+/* CHECKPOINT: phase-1 DONE */
