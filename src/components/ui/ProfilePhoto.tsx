@@ -1,46 +1,64 @@
-import Image from "next/image";
+"use client";
 
-import { cn } from "@/lib/utils";
-import { withBasePath } from "@/lib/utils";
+import { useState } from "react";
+
+import { cn, withBasePath } from "@/lib/utils";
 
 interface ProfilePhotoProps {
+  size?: number;
+  showStatus?: boolean;
+  showRing?: boolean;
+  className?: string;
   src?: string;
   alt: string;
   initials: string;
 }
 
-export function ProfilePhoto({ src, alt, initials }: ProfilePhotoProps) {
+export function ProfilePhoto({
+  size = 120,
+  showStatus = true,
+  showRing = true,
+  className,
+  src,
+  alt,
+  initials,
+}: ProfilePhotoProps) {
+  const [failed, setFailed] = useState(false);
+  const imageSrc = src ? withBasePath(src) : "";
+
   return (
-    <div className="relative mx-auto w-full max-w-[22rem]">
-      <div className="absolute inset-0 rounded-full bg-[conic-gradient(from_180deg_at_50%_50%,rgba(0,210,255,0.95),rgba(123,97,255,0.8),rgba(0,210,255,0.95))] p-[2px] shadow-glow animate-spin-slow">
-        <div className="h-full w-full rounded-full bg-base/90" />
-      </div>
-      <div className="relative aspect-square rounded-full border border-white/10 bg-surface p-3 shadow-soft">
-        <div className="relative h-full w-full overflow-hidden rounded-full border border-white/10 bg-[linear-gradient(145deg,rgba(0,210,255,0.08),rgba(123,97,255,0.08))]">
-          {src ? (
-            <Image
-              src={withBasePath(src)}
-              alt={alt}
-              fill
-              priority
-              sizes="(max-width: 768px) 280px, 360px"
-              className="object-cover"
-            />
-          ) : (
-            <div className="flex h-full items-center justify-center text-6xl font-semibold tracking-tight text-cyan-300">
-              {initials}
-            </div>
-          )}
+    <div
+      className={cn("relative inline-flex shrink-0 items-center justify-center", className)}
+      style={{ width: size, height: size }}
+    >
+      {showRing ? (
+        <div className="absolute inset-0 rounded-full bg-[conic-gradient(var(--syn-type),var(--syn-keyword),var(--syn-variable),var(--syn-type))] p-[3px] ring-spin">
+          <div className="h-full w-full rounded-full bg-white" />
         </div>
-      </div>
+      ) : null}
       <div
-        className={cn(
-          "absolute bottom-6 right-2 rounded-full border border-emerald-400/20 bg-base/90 px-3 py-1.5 text-xs font-medium text-emerald-300 shadow-soft backdrop-blur",
-        )}
+        className="relative z-10 overflow-hidden rounded-full border border-[var(--editor-border)] bg-[var(--editor-bg)]"
+        style={{
+          width: showRing ? size - 10 : size,
+          height: showRing ? size - 10 : size,
+        }}
       >
-        <span className="mr-2 inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulseDot" />
-        Available
+        {!failed && imageSrc ? (
+          <img
+            src={imageSrc}
+            alt={alt}
+            className="h-full w-full rounded-full object-cover"
+            onError={() => setFailed(true)}
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center rounded-full bg-[var(--editor-surface)] font-mono text-[var(--syn-keyword)]" style={{ fontSize: size * 0.32 }}>
+            {initials}
+          </div>
+        )}
       </div>
+      {showStatus ? (
+        <span className="absolute bottom-1 right-1 z-20 h-3 w-3 rounded-full border border-[var(--editor-bg)] bg-[var(--syn-type)] animate-pulse-soft" />
+      ) : null}
     </div>
   );
 }

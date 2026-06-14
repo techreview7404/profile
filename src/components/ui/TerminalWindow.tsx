@@ -14,12 +14,12 @@ export function TerminalWindow({
   className,
 }: TerminalWindowProps) {
   return (
-    <div className={cn("glass-panel rounded-3xl p-4 shadow-soft", className)}>
-      <div className="mb-4 flex items-center gap-2 border-b border-white/10 pb-3">
+    <div className={cn("editor-card rounded-lg bg-[var(--editor-sidebar)] p-4", className)}>
+      <div className="mb-4 flex items-center gap-2 border-b border-[var(--editor-border)] pb-3">
         <span className="h-3 w-3 rounded-full bg-rose-400" />
         <span className="h-3 w-3 rounded-full bg-amber-300" />
         <span className="h-3 w-3 rounded-full bg-emerald-400" />
-        <span className="ml-3 font-mono text-xs uppercase tracking-[0.24em] text-text-3">
+        <span className="ml-3 font-mono text-[11px] uppercase tracking-[0.24em] text-text-3">
           {title}
         </span>
       </div>

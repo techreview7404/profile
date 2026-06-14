@@ -37,3 +37,11 @@ export const staggerContainer: Variants = {
     },
   },
 };
+
+export const lineHighlight: Variants = {
+  hidden: { backgroundColor: "transparent" },
+  visible: {
+    backgroundColor: "rgba(86, 156, 214, 0.08)",
+    transition: { duration: 0.3, delay: 0.1 },
+  },
+};

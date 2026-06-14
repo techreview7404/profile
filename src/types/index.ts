@@ -83,3 +83,11 @@ export interface BlogPostCard {
   summary: string;
   tag: string;
 }
+
+export interface EditorTabItem {
+  id: string;
+  label: string;
+  filename: string;
+  href: `#${string}`;
+  color: string;
+}

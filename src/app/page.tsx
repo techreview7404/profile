@@ -1,5 +1,4 @@
-import Footer from "@/components/layout/Footer";
-import Nav from "@/components/layout/Nav";
+import { EditorChrome } from "@/components/editor/EditorChrome";
 import About from "@/components/sections/About";
 import Blog from "@/components/sections/Blog";
 import Contact from "@/components/sections/Contact";
@@ -13,11 +12,10 @@ import { SpotlightEffect } from "@/components/ui/SpotlightEffect";
 
 export default function HomePage() {
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-base text-text-1">
+    <EditorChrome>
       <SpotlightEffect />
       <div className="noise-overlay" aria-hidden="true" />
-      <Nav />
-      <main className="relative z-10">
+      <div className="relative z-10">
         <Hero />
         <About />
         <Experience />
@@ -27,10 +25,9 @@ export default function HomePage() {
         <Github />
         <Blog />
         <Contact />
-      </main>
-      <Footer />
-    </div>
+      </div>
+    </EditorChrome>
   );
 }
 
-/* CHECKPOINT: phase-4 DONE */
+/* CHECKPOINT: phase-5 DONE */

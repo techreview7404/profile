@@ -6,6 +6,7 @@ import { SYSTEM_DESIGN_TABS } from "@/data/projects";
 import { SECTION_CONTENT } from "@/lib/constants";
 
 import { AnimatedSection } from "@/components/ui/AnimatedSection";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { TerminalWindow } from "@/components/ui/TerminalWindow";
 import { TypewriterCode } from "@/components/ui/TypewriterCode";
 
@@ -16,10 +17,11 @@ export default function SystemDesign() {
 
   return (
     <AnimatedSection id="system-design" className="section-shell scroll-mt-24">
-      <div className="mb-12 max-w-3xl space-y-4">
-        <p className="text-sm uppercase tracking-[0.28em] text-text-3">System Design</p>
-        <h2 className="section-heading">{SECTION_CONTENT.systemDesignHeading}</h2>
-      </div>
+      <SectionHeader
+        filename="system.ts"
+        sectionName="ArchitectureNotes"
+        heading={SECTION_CONTENT.systemDesignHeading}
+      />
       <TerminalWindow title="Engineering Decisions" className="overflow-hidden">
         <div className="mb-6 flex flex-wrap gap-2">
           {SYSTEM_DESIGN_TABS.map((tab) => (
@@ -29,17 +31,17 @@ export default function SystemDesign() {
               aria-label={`Show ${tab.label} architecture notes`}
               aria-pressed={tab.id === activeContent.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`rounded-full border px-4 py-2 text-sm transition ${
+              className={`rounded border px-4 py-2 font-mono text-sm transition ${
                 tab.id === activeContent.id
-                  ? "border-cyan-400/25 bg-cyan-400/10 text-cyan-300"
-                  : "border-white/10 bg-white/[0.03] text-text-2 hover:text-text-1"
+                  ? "border-[var(--syn-keyword)] bg-[rgba(86,156,214,0.1)] text-[var(--syn-variable)]"
+                  : "border-[var(--editor-border)] bg-[var(--editor-bg)] text-text-2 hover:text-text-1"
               }`}
             >
               {tab.label}
             </button>
           ))}
         </div>
-        <TypewriterCode code={activeContent.lines} />
+        <TypewriterCode code={activeContent.lines} className="text-text-1" showCursor />
       </TerminalWindow>
     </AnimatedSection>
   );

@@ -6,9 +6,14 @@ import { useReducedMotion } from "framer-motion";
 interface TypewriterCodeProps {
   code: string | string[];
   className?: string;
+  showCursor?: boolean;
 }
 
-export function TypewriterCode({ code, className }: TypewriterCodeProps) {
+export function TypewriterCode({
+  code,
+  className,
+  showCursor = false,
+}: TypewriterCodeProps) {
   const content = Array.isArray(code) ? code.join("\n") : code;
   const reduceMotion = useReducedMotion();
   const [displayed, setDisplayed] = useState(reduceMotion ? content : "");
@@ -33,7 +38,10 @@ export function TypewriterCode({ code, className }: TypewriterCodeProps) {
 
   return (
     <pre className={cn("font-mono text-sm leading-6 text-text-2", className)}>
-      <code>{displayed}</code>
+      <code>
+        {displayed}
+        {showCursor ? <span className="cursor text-[var(--syn-type)]">|</span> : null}
+      </code>
     </pre>
   );
 }

@@ -10,7 +10,7 @@ export function GlassCard({ className, children, ...props }: GlassCardProps) {
   return (
     <div
       className={cn(
-        "glass-panel rounded-3xl border border-white/10 bg-card p-6 transition duration-300",
+        "editor-card rounded-lg p-6 transition duration-300",
         className,
       )}
       {...props}
