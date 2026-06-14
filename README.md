@@ -1,36 +1,55 @@
-# Hi, I'm Manish Sharma 👋
+# Manish Sharma Portfolio
 
-Senior Full Stack Engineer with 10+ years of experience building scalable applications, cloud-native architectures, and distributed systems.
+Premium static-export portfolio built with Next.js 14, TypeScript, TailwindCSS, Framer Motion, and shadcn/ui-style primitives for GitHub Pages deployment.
 
-## 🚀 Core Expertise
+## Stack
 
-- TypeScript
-- Node.js
-- Angular
-- Vue.js
-- AWS
-- GCP
-- Docker
-- Redis
-- Microservices
-- AI Applications
+- Next.js 14 App Router
+- TypeScript with `strict: true`
+- TailwindCSS
+- Framer Motion
+- shadcn/ui-compatible setup via `components.json`
 
-## 🏆 Highlights
+## Local Development
 
-- Led enterprise-scale projects across multiple industries
-- Built cloud-native solutions on AWS and GCP
-- Architected distributed systems serving global users
-- Mentored and led engineering teams
-- Delivered products for aviation, telecom, fintech, and enterprise clients
+```bash
+npm install
+npm run dev
+```
 
-## 🌱 Currently Exploring
+Build the static export with:
 
-- Generative AI
-- RAG Systems
-- Agentic Workflows
-- Cloud Architecture
-- Platform Engineering
+```bash
+npm run build
+```
 
-## 📫 Connect
+The exported site is generated in `out/`.
 
-LinkedIn • GitHub • Email
+## GitHub Pages
+
+This repo is configured for GitHub Pages static deployment with:
+
+- `output: "export"`
+- `images.unoptimized: true`
+- `trailingSlash: true`
+- base path support via `NEXT_PUBLIC_BASE_PATH`
+
+The included workflow publishes `./out` using `peaceiris/actions-gh-pages`.
+
+## Content Source of Truth
+
+- Personal resume data: `src/data/resume.ts`
+- Skills and marquee data: `src/data/skills.ts`
+- Placeholder project/blog/system design content: `src/data/projects.ts`
+
+## Asset Replacement
+
+Replace these placeholders before production use:
+
+- `public/avatar.jpg`
+- `public/resume.pdf`
+
+## Notes
+
+- The blog section is CMS-ready and can later connect to Hashnode or Dev.to.
+- GitHub widgets are embedded as external images to remain compatible with static export.

@@ -1,4 +1,12 @@
-// src/components/ui/SpotlightEffect.tsx
 export function SpotlightEffect() {
-  return <div className="fixed inset-0 pointer-events-none z-0" style={{ background: "radial-gradient(circle at 50% 50%, var(--accent) 0%, transparent 70%)", opacity: 0.12 }} />;
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-0"
+      style={{
+        background:
+          "radial-gradient(circle at 20% 20%, rgba(0, 210, 255, 0.16), transparent 28%), radial-gradient(circle at 80% 15%, rgba(123, 97, 255, 0.18), transparent 22%)",
+      }}
+    />
+  );
 }

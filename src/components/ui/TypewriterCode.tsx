@@ -1,16 +1,43 @@
-// src/components/ui/TypewriterCode.tsx
-import { useEffect, useState } from "react";
+"use client";
 
-export function TypewriterCode({ code }: { code: string }) {
-  const [displayed, setDisplayed] = useState("");
+import { useEffect, useState } from "react";
+import { useReducedMotion } from "framer-motion";
+
+interface TypewriterCodeProps {
+  code: string | string[];
+  className?: string;
+}
+
+export function TypewriterCode({ code, className }: TypewriterCodeProps) {
+  const content = Array.isArray(code) ? code.join("\n") : code;
+  const reduceMotion = useReducedMotion();
+  const [displayed, setDisplayed] = useState(reduceMotion ? content : "");
+
   useEffect(() => {
-    let i = 0;
-    const interval = setInterval(() => {
-      setDisplayed((prev) => prev + code[i]);
-      i++;
-      if (i >= code.length) clearInterval(interval);
-    }, 30);
-    return () => clearInterval(interval);
-  }, [code]);
-  return <pre className="font-mono text-sm bg-[var(--bg-surface)] p-4 rounded-lg border border-[var(--border)] shadow-inner whitespace-pre-wrap">{displayed}</pre>;
+    if (reduceMotion) {
+      setDisplayed(content);
+      return;
+    }
+
+    let index = 0;
+    const timer = window.setInterval(() => {
+      index += 1;
+      setDisplayed(content.slice(0, index));
+      if (index >= content.length) {
+        window.clearInterval(timer);
+      }
+    }, 16);
+
+    return () => window.clearInterval(timer);
+  }, [content, reduceMotion]);
+
+  return (
+    <pre className={cn("font-mono text-sm leading-6 text-text-2", className)}>
+      <code>{displayed}</code>
+    </pre>
+  );
+}
+
+function cn(...classes: Array<string | undefined>) {
+  return classes.filter(Boolean).join(" ");
 }

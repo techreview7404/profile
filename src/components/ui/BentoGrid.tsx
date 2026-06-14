@@ -1,25 +1,41 @@
-// src/components/ui/BentoGrid.tsx
-import { SKILL_GROUPS } from "../../data/skills";
+import { SKILL_GROUPS } from "@/data/skills";
+
+import { Badge } from "@/components/ui/Badge";
+import { GlassCard } from "@/components/ui/GlassCard";
 
 export function BentoGrid() {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {SKILL_GROUPS.map((group, idx) => (
-        <div
-          key={group.id}
-          className={`bg-[var(--bg-card)] rounded-xl p-6 border border-[var(--border)] hover:border-[var(--border-hover)] transition-all duration-200 ${idx === 0 ? 'lg:col-span-2' : ''}`}
-        >
-          <div className="font-semibold mb-2 flex items-center gap-2">
-            <span>{group.icon}</span>
-            {group.label}
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {group.skills.map((skill) => (
-              <span key={skill} className="px-2 py-1 bg-[var(--bg-surface)] rounded text-xs">{skill}</span>
-            ))}
-          </div>
-        </div>
-      ))}
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+      {SKILL_GROUPS.map((group) => {
+        const Icon = group.icon;
+
+        return (
+          <GlassCard
+            key={group.id}
+            className={[
+              "group relative overflow-hidden border-white/10 bg-white/[0.03] transition duration-300 hover:-translate-y-1 hover:border-cyan-400/25 hover:bg-[var(--bg-card-hover)] hover:shadow-glow",
+              group.featured ? "md:col-span-2" : "",
+            ].join(" ")}
+          >
+            <div className={`absolute inset-0 bg-gradient-to-br ${group.accentClassName} opacity-80`} />
+            <div className="relative z-10 space-y-4">
+              <div className="flex items-center gap-3">
+                <span className="rounded-2xl border border-white/10 bg-base/70 p-3 text-cyan-300">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div>
+                  <h3 className="text-lg font-semibold text-text-1">{group.title}</h3>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {group.skills.map((skill) => (
+                  <Badge key={skill}>{skill}</Badge>
+                ))}
+              </div>
+            </div>
+          </GlassCard>
+        );
+      })}
     </div>
   );
 }

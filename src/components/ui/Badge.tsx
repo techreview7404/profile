@@ -1,21 +1,30 @@
-// src/components/ui/Badge.tsx
-import { cn } from "../../lib/utils";
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 
-type BadgeVariant = "default" | "accent" | "glow" | "status";
+import { cva, type VariantProps } from "class-variance-authority";
 
-export function Badge({ variant = "default", className, children }: { variant?: BadgeVariant; className?: string; children: ReactNode }) {
-  return (
-    <span
-      className={cn(
-        "inline-block px-3 py-1 rounded-full text-xs font-semibold",
-        variant === "accent" && "bg-[var(--accent)] text-black",
-        variant === "glow" && "bg-[var(--accent-alt)] text-white shadow-lg",
-        variant === "status" && "bg-green-600 text-white animate-pulse",
-        className
-      )}
-    >
-      {children}
-    </span>
-  );
+import { cn } from "@/lib/utils";
+
+const badgeVariants = cva(
+  "inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium tracking-wide",
+  {
+    variants: {
+      variant: {
+        default: "border-white/10 bg-white/[0.04] text-text-2",
+        accent: "border-cyan-400/20 bg-cyan-400/10 text-cyan-300",
+        status: "border-emerald-400/20 bg-emerald-400/10 text-emerald-300",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+    },
+  },
+);
+
+interface BadgeProps extends VariantProps<typeof badgeVariants> {
+  children: ReactNode;
+  className?: string;
+}
+
+export function Badge({ children, className, variant }: BadgeProps) {
+  return <span className={cn(badgeVariants({ variant }), className)}>{children}</span>;
 }

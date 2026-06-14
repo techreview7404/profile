@@ -1,10 +1,21 @@
-// src/components/ui/GradientText.tsx
-import { cn } from "../../lib/utils";
-import { ReactNode } from "react";
+import type { ReactNode } from "react";
 
-export function GradientText({ className, children }: { className?: string; children: ReactNode }) {
+import { cn } from "@/lib/utils";
+
+export function GradientText({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
   return (
-    <span className={cn("font-bold bg-clip-text text-transparent", className)} style={{ background: "var(--grad-text)" }}>
+    <span
+      className={cn(
+        "bg-premium-text bg-clip-text text-transparent",
+        className,
+      )}
+    >
       {children}
     </span>
   );

@@ -1,6 +1,16 @@
-// src/types/index.ts
+import type { LucideIcon } from "lucide-react";
 
-export interface Experience {
+export interface SocialLink {
+  label: string;
+  href: string;
+}
+
+export interface Stat {
+  label: string;
+  value: string;
+}
+
+export interface ExperienceItem {
   company: string;
   role: string;
   period: string;
@@ -9,32 +19,67 @@ export interface Experience {
   stack: string[];
 }
 
-export interface Education {
+export interface EducationItem {
   degree: string;
   institution: string;
   location: string;
   period: string;
 }
 
-export interface Award {
+export interface AwardItem {
   title: string;
   description: string;
-  year: string;
+  year?: string;
 }
 
-export interface Project {
+export interface ResumeOwner {
+  name: string;
+  title: string;
+  subtitle: string;
+  tagline: string;
+  bio: string;
+  availability: boolean;
+  location: string;
+  languages: string[];
+  avatar: string;
+  resume: string;
+  socials: Record<"linkedin" | "github" | "email", SocialLink>;
+  stats: Stat[];
+  heroTags: string[];
+}
+
+export interface ResumeData {
+  owner: ResumeOwner;
+  experience: ExperienceItem[];
+  education: EducationItem[];
+  awards: AwardItem[];
+}
+
+export interface SkillGroup {
+  id: string;
+  title: string;
+  icon: LucideIcon;
+  skills: string[];
+  accentClassName: string;
+  featured?: boolean;
+}
+
+export interface ProjectItem {
   name: string;
   description: string;
+  outcome: string;
   stack: string[];
-  link?: string;
+  href?: string;
 }
 
-export interface Social {
+export interface SystemDesignTab {
+  id: string;
   label: string;
-  url: string;
+  lines: string[];
 }
 
-export interface Stat {
-  label: string;
-  value: string;
+export interface BlogPostCard {
+  title: string;
+  summary: string;
+  tag: string;
 }

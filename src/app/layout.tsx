@@ -1,21 +1,26 @@
-// src/app/layout.tsx
-import "./globals.css";
-import type { ReactNode } from "react";
-import { GeistSans, GeistMono } from "geist/font";
+import type { Metadata } from "next";
+import { GeistMono, GeistSans } from "geist/font";
 
-export const metadata = {
-  title: "Manish Sharma | Senior Full Stack Engineer",
-  description: "Premium portfolio for Manish Sharma: Cloud, AI, and scalable systems.",
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://yourdomain.com"),
+import "./globals.css";
+
+import { SITE_DESCRIPTION, SITE_NAME } from "@/lib/constants";
+
+export const metadata: Metadata = {
+  title: SITE_NAME,
+  description: SITE_DESCRIPTION,
+  metadataBase: new URL("https://manish74404.github.io"),
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}> 
-      <body>
-        {children}
-        <div className="noise" aria-hidden="true" />
-      </body>
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }
+
+/* CHECKPOINT: phase-10 DONE */
