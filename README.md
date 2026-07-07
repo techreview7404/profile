@@ -52,4 +52,4 @@ Replace these placeholders before production use:
 ## Notes
 
 - The blog section is CMS-ready and can later connect to Hashnode or Dev.to.
-- GitHub widgets are embedded as external images to remain compatible with static export.
+- GitHub widgets are embedded as external images to remain compatible with static export...
